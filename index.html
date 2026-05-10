@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>小知星 · 我的自主学习伙伴 | 课前预习 · 课后复习</title>
+<meta name="description" content="为小学和初中同学准备的线上学习资源导航站 + 番茄钟 + 数字素养课堂 + AI 学习小助手。" />
+</head>
+<body style="margin:0;background:#fff9ed;">
+
+<div id="kzx-root">
+<style>
+  #kzx-root {
+    --cream: #fff9ed; --cream-2: #fff3dd;
+    --ink: #2a2540; --ink-soft: #5a5670; --ink-mute: #8a87a0;
+    --sun: #ffc83d; --sun-deep: #f3a91a;
+    --sky: #4ec3f0; --sky-deep: #2a9bcb;
+    --leaf: #6dc26d; --leaf-deep: #4ea64e;
+    --berry: #ff7a8a; --berry-deep: #e85a6e;
+    --grape: #9b7ed4; --grape-deep: #7857b8;
+    --rule: #f0e3c2;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  #kzx-root *, #kzx-root *::before, #kzx-root *::after { box-sizing: border-box; }
+  #kzx-root .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+
+  /* NAV */
+  #kzx-root .nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 249, 237, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 2px dashed var(--rule); }
+  #kzx-root .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; max-width: 1100px; margin: 0 auto; }
+  #kzx-root .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--ink); }
+  #kzx-root .brand-mark { width: 34px; height: 34px; background: var(--sun); border-radius: 10px; display: grid; place-items: center; box-shadow: 2px 2px 0 var(--ink); transform: rotate(-4deg); }
+  #kzx-root .nav-links { display: flex; gap: 6px; font-size: 13px; align-items: center; flex-wrap: wrap; }
+  #kzx-root .nav-links a { color: var(--ink-soft); text-decoration: none; padding: 4px 10px; border-radius: 999px; transition: all .2s; }
+  #kzx-root .nav-links a:hover { background: var(--sun); color: var(--ink); }
+  #kzx-root .nav-badge { display: inline-flex; align-items: center; gap: 5px; background: white; border: 2px solid var(--ink); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  #kzx-root .nav-badge .star-count { color: var(--berry-deep); }
+  @media (max-width: 880px) { #kzx-root .nav-links a { display: none; } #kzx-root .nav-badge { display: inline-flex; } }
+
+  /* HERO */
+  #kzx-root .hero { padding: 50px 0 36px; text-align: center; position: relative; }
+  #kzx-root .hero-greet { display: inline-flex; align-items: center; gap: 8px; background: white; border: 2px solid var(--ink); padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; box-shadow: 3px 3px 0 var(--ink); margin-bottom: 12px; }
+  #kzx-root .wave { display: inline-block; animation: kzxWave 1.6s ease-in-out infinite; transform-origin: 70% 70%; }
+  @keyframes kzxWave { 0%,60%,100% { transform: rotate(0); } 20% { transform: rotate(20deg); } 40% { transform: rotate(-10deg); } }
+  #kzx-root .theme-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--grape); color: white; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 2px solid var(--ink); margin-bottom: 24px; box-shadow: 2px 2px 0 var(--ink); margin-left: 8px; }
+  #kzx-root .hero h1 { font-size: clamp(34px, 5vw, 48px); margin: 0 0 18px; line-height: 1.05; color: var(--ink); font-weight: 900; }
+  #kzx-root .hero h1 .accent { background: linear-gradient(180deg, transparent 60%, var(--sun) 60%); padding: 0 5px; }
+  #kzx-root .hero-lede { max-width: 580px; margin: 0 auto 28px; font-size: 16px; color: var(--ink-soft); }
+  #kzx-root .scenes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  #kzx-root .scene-card { background: white; border: 2px solid var(--ink); border-radius: 16px; padding: 14px 18px; box-shadow: 4px 4px 0 var(--ink); cursor: pointer; display: flex; align-items: center; gap: 10px; min-width: 180px; text-align: left; transition: transform .15s, box-shadow .15s; }
+  #kzx-root .scene-card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+  #kzx-root .scene-emoji { font-size: 30px; line-height: 1; }
+  #kzx-root .scene-text b { display: block; font-size: 14px; font-weight: 700; }
+  #kzx-root .scene-text span { font-size: 12px; color: var(--ink-mute); }
+
+  /* DAILY CARD */
+  #kzx-root .daily-card { background: white; border: 3px solid var(--ink); border-radius: 22px; padding: 24px 26px; box-shadow: 6px 6px 0 var(--ink); position: relative; max-width: 760px; margin: 0 auto; text-align: left; }
+  #kzx-root .daily-card-tag { position: absolute; top: -14px; left: 24px; background: var(--berry); color: white; padding: 4px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 2px solid var(--ink); }
+  #kzx-root .daily-card h3 { font-size: 20px; margin: 4px 0 12px; font-weight: 800; }
+  #kzx-root .daily-content { background: var(--cream-2); border-radius: 12px; padding: 16px; border: 2px dashed var(--rule); font-size: 14px; line-height: 1.8; margin-bottom: 12px; }
+  #kzx-root .daily-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 11px; }
+  #kzx-root .daily-meta .pill { background: var(--cream); padding: 3px 9px; border-radius: 999px; border: 1.5px solid var(--rule); color: var(--ink-soft); font-weight: 500; }
+  #kzx-root .daily-actions { display: flex; gap: 8px; margin-top: 12px; }
+  #kzx-root .daily-btn { flex: 1; background: var(--ink); color: var(--cream); border: 2px solid var(--ink); border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: transform .15s; }
+  #kzx-root .daily-btn:hover { transform: translate(-1px,-1px); }
+  #kzx-root .daily-btn.secondary { background: white; color: var(--ink); }
+
+  #kzx-root .hero-deco { position: absolute; pointer-events: none; font-size: 36px; }
+  #kzx-root .hero-deco.d1 { top: 12%; left: 6%; }
+  #kzx-root .hero-deco.d2 { top: 18%; right: 8%; font-size: 30px; }
+  #kzx-root .hero-deco.d3 { bottom: 6%; left: 6%; font-size: 28px; }
+  #kzx-root .hero-deco.d4 { bottom: 10%; right: 6%; font-size: 32px; }
+  @keyframes kzxFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(6deg); } }
+  #kzx-root .hero-deco { animation: kzxFloat 4s ease-in-out infinite; }
+  #kzx-root .hero-deco.d2 { animation-delay: 1s; }
+  #kzx-root .hero-deco.d3 { animation-delay: 2s; }
+  #kzx-root .hero-deco.d4 { animation-delay: 0.5s; }
+  @media (max-width: 880px) { #kzx-root .hero-deco { display: none; } }
+
+  #kzx-root section { padding: 56px 0; position: relative; }
+  #kzx-root .section-head { text-align: center; margin-bottom: 36px; }
+  #kzx-root .section-eyebrow { display: inline-block; background: var(--ink); color: var(--cream); padding: 4px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; margin-bottom: 14px; }
+  #kzx-root .section-title { font-size: 32px; margin: 0 0 10px; font-weight: 800; }
+  #kzx-root .section-lede { color: var(--ink-soft); font-size: 15px; max-width: 560px; margin: 0 auto; }
+
+  /* POMODORO */
+  #kzx-root .pomodoro-section { background: linear-gradient(160deg, #fff9ed 0%, #fff3dd 100%); }
+  #kzx-root .pomodoro-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; }
+  @media (max-width: 880px) { #kzx-root .pomodoro-wrap { grid-template-columns: 1fr; } }
+  #kzx-root .pomo-card { background: white; border: 3px solid var(--ink); border-radius: 22px; padding: 26px; box-shadow: 6px 6px 0 var(--ink); }
+  #kzx-root .pomo-target { margin-bottom: 18px; }
+  #kzx-root .pomo-target input { width: 100%; border: 2px solid var(--ink); border-radius: 12px; padding: 11px 14px; font-size: 14px; font-family: inherit; background: var(--cream); }
+  #kzx-root .pomo-target input:focus { outline: none; background: white; }
+  #kzx-root .timer-display { text-align: center; margin-bottom: 18px; }
+  #kzx-root .timer-circle { width: 180px; height: 180px; border-radius: 50%; border: 5px solid var(--ink); background: var(--sun); display: grid; place-items: center; margin: 0 auto 12px; box-shadow: 4px 4px 0 var(--ink); transition: background .4s; }
+  #kzx-root .timer-circle.running { background: var(--leaf); }
+  #kzx-root .timer-circle.break { background: var(--sky); }
+  #kzx-root .timer-time { font-size: 48px; font-weight: 800; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+  #kzx-root .timer-label { font-size: 12px; color: var(--ink); margin-top: 4px; font-weight: 600; opacity: 0.7; }
+  #kzx-root .timer-controls { display: flex; gap: 8px; justify-content: center; }
+  #kzx-root .timer-btn { background: var(--ink); color: var(--cream); border: 2px solid var(--ink); padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: transform .15s; }
+  #kzx-root .timer-btn:hover { transform: translate(-1px,-1px); }
+  #kzx-root .timer-btn.secondary { background: white; color: var(--ink); }
+  #kzx-root .timer-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  #kzx-root .pomo-presets { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; font-size: 12px; }
+  #kzx-root .pomo-preset { background: var(--cream); border: 1.5px solid var(--rule); padding: 4px 10px; border-radius: 999px; cursor: pointer; color: var(--ink-soft); transition: all .2s; }
+  #kzx-root .pomo-preset.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  #kzx-root .study-log { margin-top: 14px; background: var(--cream-2); border-radius: 12px; padding: 12px 16px; border: 2px dashed var(--rule); font-size: 12px; color: var(--ink-soft); text-align: center; }
+  #kzx-root .study-log b { color: var(--berry-deep); font-size: 14px; }
+  #kzx-root .reflection { margin-top: 14px; padding: 14px; background: var(--cream-2); border: 2px dashed var(--rule); border-radius: 12px; }
+  #kzx-root .reflection h4 { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+  #kzx-root .reflection h4 small { font-weight: 400; color: var(--ink-mute); font-size: 11px; }
+  #kzx-root .reflection-input { width: 100%; border: 2px solid var(--ink); border-radius: 10px; padding: 9px 11px; font-size: 13px; font-family: inherit; background: white; resize: none; min-height: 50px; }
+  #kzx-root .reflection-input:focus { outline: none; }
+  #kzx-root .reflection-actions { display: flex; gap: 8px; margin-top: 6px; align-items: center; }
+  #kzx-root .reflection-save { background: var(--berry); color: white; border: 2px solid var(--ink); padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  #kzx-root .reflection-save:hover { transform: translate(-1px,-1px); }
+  #kzx-root .reflection-history { font-size: 11px; color: var(--ink-mute); cursor: pointer; }
+  #kzx-root .reflection-history:hover { color: var(--ink); }
+  #kzx-root .history-list { margin-top: 10px; max-height: 160px; overflow-y: auto; display: none; }
+  #kzx-root .history-list.open { display: block; }
+  #kzx-root .history-item { padding: 7px 10px; background: white; border-radius: 8px; margin-bottom: 5px; font-size: 12px; border-left: 3px solid var(--leaf); }
+  #kzx-root .history-item .date { font-size: 10px; color: var(--ink-mute); margin-bottom: 2px; }
+  #kzx-root .history-empty { font-size: 11px; color: var(--ink-mute); text-align: center; padding: 10px; }
+
+  #kzx-root .pomo-text h2 { font-size: clamp(24px, 3vw, 30px); margin: 0 0 14px; font-weight: 900; line-height: 1.15; }
+  #kzx-root .pomo-text p { color: var(--ink-soft); font-size: 14px; margin-bottom: 16px; }
+  #kzx-root .pomo-tips { list-style: none; padding: 0; margin: 0; }
+  #kzx-root .pomo-tips li { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--rule); font-size: 13px; color: var(--ink-soft); }
+  #kzx-root .pomo-tips li:last-child { border-bottom: none; }
+  #kzx-root .pomo-tips .check { flex-shrink: 0; width: 22px; height: 22px; background: var(--leaf); color: white; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+
+  /* SUBJECTS (existing) */
+  #kzx-root .subjects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 880px) { #kzx-root .subjects { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 540px) { #kzx-root .subjects { grid-template-columns: repeat(2, 1fr); } }
+  #kzx-root .subject { background: white; border: 2px solid var(--ink); border-radius: 18px; padding: 20px 14px; text-align: center; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); position: relative; transition: transform .2s, box-shadow .2s; }
+  #kzx-root .subject:hover { transform: translate(-3px,-3px); box-shadow: 7px 7px 0 var(--ink); }
+  #kzx-root .subject.active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+  #kzx-root .subject-emoji { font-size: 38px; display: block; margin-bottom: 8px; }
+  #kzx-root .subject-name { font-weight: 700; font-size: 16px; }
+  #kzx-root .subject-en { font-size: 11px; color: var(--ink-mute); letter-spacing: 0.04em; margin-top: 2px; }
+  #kzx-root .subject .badge { position: absolute; top: 8px; right: 8px; background: var(--berry); color: white; font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 500; }
+  #kzx-root .subject[data-key="chinese"]   { background: linear-gradient(160deg, #fff3dd 0%, white 60%); }
+  #kzx-root .subject[data-key="math"]      { background: linear-gradient(160deg, #e3f4ff 0%, white 60%); }
+  #kzx-root .subject[data-key="english"]   { background: linear-gradient(160deg, #ffe7eb 0%, white 60%); }
+  #kzx-root .subject[data-key="science"]   { background: linear-gradient(160deg, #e6f5e1 0%, white 60%); }
+  #kzx-root .subject[data-key="history"]   { background: linear-gradient(160deg, #fce4cc 0%, white 60%); }
+  #kzx-root .subject[data-key="geography"] { background: linear-gradient(160deg, #d8efe7 0%, white 60%); }
+  #kzx-root .subject[data-key="art"]       { background: linear-gradient(160deg, #efe4ff 0%, white 60%); }
+  #kzx-root .subject[data-key="info"]      { background: linear-gradient(160deg, #dceff5 0%, white 60%); }
+
+  #kzx-root .subject-panel { margin-top: 24px; background: white; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); padding: 22px; display: none; }
+  #kzx-root .subject-panel.open { display: block; }
+  #kzx-root .panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 2px dashed var(--rule); }
+  #kzx-root .panel-emoji { font-size: 32px; background: var(--cream-2); width: 50px; height: 50px; border-radius: 12px; border: 2px solid var(--ink); display: grid; place-items: center; }
+  #kzx-root .panel-head h3 { margin: 0; font-size: 20px; font-weight: 800; }
+  #kzx-root .panel-head p { margin: 0; font-size: 13px; color: var(--ink-mute); }
+  #kzx-root .panel-close { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); background: white; cursor: pointer; font-size: 16px; }
+  #kzx-root .resource-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  @media (max-width: 700px) { #kzx-root .resource-list { grid-template-columns: 1fr; } }
+  #kzx-root .resource-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--cream); text-decoration: none; color: inherit; border: 1.5px solid transparent; transition: background .2s, transform .15s; }
+  #kzx-root .resource-item:hover { background: white; border-color: var(--ink); transform: translateY(-2px); }
+  #kzx-root .resource-icon { font-size: 22px; width: 38px; height: 38px; background: white; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+  #kzx-root .resource-info b { display: block; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  #kzx-root .resource-info span { font-size: 12px; color: var(--ink-mute); line-height: 1.5; }
+  #kzx-root .resource-tag { display: inline-block; margin-top: 5px; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 500; }
+  #kzx-root .tag-official { background: #e3f4ff; color: var(--sky-deep); }
+  #kzx-root .tag-fun { background: #ffe7eb; color: var(--berry-deep); }
+  #kzx-root .tag-deep { background: #efe4ff; color: var(--grape-deep); }
+
+  /* DIGITAL LITERACY FLOATING BUTTON + POPUP */
+  #kzx-root .lit-fab { position: fixed; left: 24px; bottom: 24px; width: 56px; height: 56px; border-radius: 50%; background: var(--ink); color: var(--cream); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--sun); cursor: pointer; display: grid; place-items: center; font-size: 24px; z-index: 90; transition: transform .15s, box-shadow .15s; }
+  #kzx-root .lit-fab:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--sun); }
+  #kzx-root .lit-fab .fab-pulse { position: absolute; top: -6px; right: -6px; background: var(--berry); color: white; font-size: 10px; padding: 2px 6px; border-radius: 999px; font-weight: 700; border: 2px solid var(--ink); }
+  #kzx-root .lit-overlay { position: fixed; inset: 0; background: rgba(42,37,64,0.55); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  #kzx-root .lit-overlay.open { display: flex; animation: kzxFadeIn .25s ease; }
+  @keyframes kzxFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  #kzx-root .lit-popup { background: var(--cream); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--ink); max-width: 480px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 26px; position: relative; animation: kzxPopIn .3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes kzxPopIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+  #kzx-root .lit-popup-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); background: white; cursor: pointer; font-size: 16px; font-weight: 700; }
+  #kzx-root .lit-popup-close:hover { background: var(--berry); color: white; }
+  #kzx-root .lit-popup h3 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
+  #kzx-root .lit-popup .lit-sub { margin: 0 0 18px; color: var(--ink-mute); font-size: 13px; }
+  #kzx-root .lit-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 2px dashed var(--rule); }
+  #kzx-root .lit-tab { background: white; border: 2px solid var(--ink); padding: 5px 11px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: all .15s; font-family: inherit; }
+  #kzx-root .lit-tab:hover { transform: translate(-1px,-1px); }
+  #kzx-root .lit-tab.active { background: var(--ink); color: var(--cream); }
+  #kzx-root .lit-content { display: none; }
+  #kzx-root .lit-content.active { display: block; animation: kzxFadeIn .2s ease; }
+  #kzx-root .lit-emoji-big { font-size: 44px; margin-bottom: 10px; line-height: 1; }
+  #kzx-root .lit-content h4 { font-size: 17px; margin: 0 0 8px; font-weight: 800; }
+  #kzx-root .lit-content p { font-size: 14px; color: var(--ink-soft); margin: 0 0 12px; line-height: 1.65; }
+  #kzx-root .lit-content .tip-box { background: var(--cream-2); border-left: 3px solid var(--sun); border-radius: 0 10px 10px 0; padding: 12px 14px; font-size: 13px; line-height: 1.6; box-shadow: none; display: block; }
+  #kzx-root .lit-content .tip-box b { color: var(--sun-deep); }
+
+  /* REFLECTION BAR */
+  #kzx-root .reflection-bar { background: var(--cream-2); border: 2px dashed var(--rule); border-radius: 14px; padding: 16px 18px; margin-top: 28px; }
+  #kzx-root .reflection-bar.light { background: rgba(255,255,255,0.6); }
+  #kzx-root .reflection-bar-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+  #kzx-root .reflection-icon { font-size: 24px; line-height: 1; flex-shrink: 0; }
+  #kzx-root .reflection-bar-head b { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+  #kzx-root .reflection-bar-head span { font-size: 12px; color: var(--ink-mute); }
+  #kzx-root .reflection-input { width: 100%; border: 2px solid var(--ink); border-radius: 10px; padding: 9px 11px; font-size: 13px; font-family: inherit; background: white; resize: none; min-height: 52px; }
+  #kzx-root .reflection-input:focus { outline: none; }
+  #kzx-root .reflection-actions { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+  #kzx-root .reflection-save { background: var(--berry); color: white; border: 2px solid var(--ink); padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  #kzx-root .reflection-save:hover { transform: translate(-1px,-1px); }
+  #kzx-root .reflection-history { font-size: 11px; color: var(--ink-mute); cursor: pointer; }
+  #kzx-root .reflection-history:hover { color: var(--ink); }
+  #kzx-root .history-list { margin-top: 10px; max-height: 160px; overflow-y: auto; display: none; }
+  #kzx-root .history-list.open { display: block; }
+  #kzx-root .history-item { padding: 7px 10px; background: white; border-radius: 8px; margin-bottom: 5px; font-size: 12px; border-left: 3px solid var(--leaf); }
+  #kzx-root .history-item .date { font-size: 10px; color: var(--ink-mute); margin-bottom: 2px; }
+  #kzx-root .history-empty { font-size: 11px; color: var(--ink-mute); text-align: center; padding: 10px; }
+
+  /* AI SHORTCUTS */
+  #kzx-root .ai-shortcuts { margin-top: 22px; padding-top: 18px; border-top: 2px dashed var(--rule); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  #kzx-root .ai-shortcuts-label { font-size: 13px; color: var(--ink-mute); margin-right: 4px; flex-basis: 100%; margin-bottom: 6px; }
+  #kzx-root .ai-shortcut-btn { display: flex; align-items: center; gap: 10px; background: white; border: 2px solid var(--ink); padding: 10px 16px; border-radius: 14px; text-decoration: none; color: inherit; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; flex: 1; min-width: 160px; }
+  #kzx-root .ai-shortcut-btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+  #kzx-root .ai-shortcut-btn > span:first-child { font-size: 24px; line-height: 1; }
+  #kzx-root .ai-shortcut-btn b { display: block; font-size: 14px; font-weight: 700; }
+  #kzx-root .ai-shortcut-btn > div span { font-size: 12px; color: var(--ink-mute); }
+
+  /* OFFLINE */
+  #kzx-root .offline-section { background: linear-gradient(160deg, #e6f5e1 0%, #d8efe7 100%); position: relative; overflow: hidden; }
+  #kzx-root .offline-section::before { content: "🌳"; position: absolute; top: 30px; left: 5%; font-size: 70px; opacity: 0.15; pointer-events: none; }
+  #kzx-root .offline-section::after { content: "🍃"; position: absolute; bottom: 30px; right: 6%; font-size: 60px; opacity: 0.18; pointer-events: none; }
+  #kzx-root .offline-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; }
+  @media (max-width: 880px) { #kzx-root .offline-wrap { grid-template-columns: 1fr; } }
+  #kzx-root .offline-text h2 { font-size: clamp(24px, 3vw, 32px); margin: 12px 0 14px; line-height: 1.1; font-weight: 900; }
+  #kzx-root .offline-text h2 em { font-style: normal; background: var(--leaf); color: white; padding: 0 8px; border-radius: 6px; display: inline-block; transform: rotate(-1deg); }
+  #kzx-root .offline-text p { color: var(--ink-soft); font-size: 14px; margin-bottom: 16px; }
+  #kzx-root .offline-text ul { list-style: none; padding: 0; margin: 0; }
+  #kzx-root .offline-text ul li { display: flex; gap: 8px; padding: 6px 0; font-size: 13px; color: var(--ink-soft); }
+  #kzx-root .offline-text ul li::before { content: "🌱"; flex-shrink: 0; }
+  #kzx-root .offline-card { background: white; border: 3px solid var(--ink); border-radius: 22px; padding: 24px; box-shadow: 8px 8px 0 var(--leaf-deep); position: relative; }
+  #kzx-root .offline-tag { position: absolute; top: -14px; left: 22px; background: var(--leaf-deep); color: white; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 2px solid var(--ink); }
+  #kzx-root .offline-emoji { font-size: 48px; line-height: 1; margin: 6px 0 12px; }
+  #kzx-root .offline-card h3 { font-size: 19px; margin: 0 0 10px; font-weight: 800; }
+  #kzx-root .offline-card .desc { font-size: 14px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  #kzx-root .offline-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  #kzx-root .offline-meta .pill { background: var(--cream); padding: 3px 9px; border-radius: 999px; border: 1.5px solid var(--rule); color: var(--ink-soft); font-size: 11px; font-weight: 500; }
+  #kzx-root .offline-actions { display: flex; gap: 8px; }
+  #kzx-root .offline-btn { flex: 1; background: var(--ink); color: var(--cream); border: 2px solid var(--ink); border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: transform .15s; }
+  #kzx-root .offline-btn:hover { transform: translate(-1px,-1px); }
+  #kzx-root .offline-btn.secondary { background: white; color: var(--ink); }
+  #kzx-root .offline-btn.done { background: var(--leaf-deep); }
+
+  /* AI */
+  #kzx-root .ai-section { background: linear-gradient(160deg, #fff9ed 0%, #ffe7eb 100%); }
+  #kzx-root .ai-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 880px) { #kzx-root .ai-wrap { grid-template-columns: 1fr; } }
+  #kzx-root .ai-text h2 { font-size: clamp(28px, 3.4vw, 36px); margin: 14px 0 16px; line-height: 1.1; font-weight: 900; }
+  #kzx-root .ai-text h2 em { font-style: normal; background: var(--sun); padding: 0 7px; border-radius: 6px; display: inline-block; transform: rotate(-1deg); }
+  #kzx-root .ai-text p { color: var(--ink-soft); font-size: 15px; margin-bottom: 20px; }
+  #kzx-root .ai-bubbles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  #kzx-root .ai-bubble { background: white; border: 2px solid var(--ink); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s; box-shadow: 2px 2px 0 var(--ink); }
+  #kzx-root .ai-bubble:hover { background: var(--sun); transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); }
+  #kzx-root .ai-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--cream); padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 4px 4px 0 var(--berry); transition: transform .15s, box-shadow .15s; }
+  #kzx-root .ai-cta:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--berry); }
+  #kzx-root .ai-cta .pulse { width: 8px; height: 8px; background: var(--leaf); border-radius: 50%; animation: kzxPulse 1.8s infinite; }
+  @keyframes kzxPulse { 0% { box-shadow: 0 0 0 0 rgba(109,194,109,0.55); } 70% { box-shadow: 0 0 0 10px rgba(109,194,109,0); } 100% { box-shadow: 0 0 0 0 rgba(109,194,109,0); } }
+  #kzx-root .ai-mascot { background: white; border: 3px solid var(--ink); border-radius: 22px; padding: 26px; box-shadow: 8px 8px 0 var(--ink); position: relative; }
+  #kzx-root .ai-mascot-face { width: 100%; aspect-ratio: 1; background: var(--sun); border: 3px solid var(--ink); border-radius: 50%; position: relative; margin: 0 auto; max-width: 220px; }
+  #kzx-root .ai-mascot-face::before, #kzx-root .ai-mascot-face::after { content: ""; position: absolute; width: 22px; height: 28px; background: var(--ink); border-radius: 50%; top: 32%; animation: kzxBlink 4s infinite; }
+  #kzx-root .ai-mascot-face::before { left: 22%; }
+  #kzx-root .ai-mascot-face::after { right: 22%; }
+  @keyframes kzxBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+  #kzx-root .mouth { position: absolute; width: 50px; height: 25px; border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 50px 50px; bottom: 22%; left: 50%; transform: translateX(-50%); background: white; }
+  #kzx-root .cheek { position: absolute; width: 22px; height: 14px; background: var(--berry); border-radius: 50%; top: 55%; opacity: 0.7; }
+  #kzx-root .cheek.l { left: 12%; }
+  #kzx-root .cheek.r { right: 12%; }
+  #kzx-root .ai-mascot-label { text-align: center; margin-top: 16px; font-weight: 700; font-size: 16px; }
+  #kzx-root .ai-mascot-label span { display: block; font-size: 12px; color: var(--ink-mute); font-weight: 400; margin-top: 2px; }
+  #kzx-root .ai-decor { position: absolute; font-size: 22px; }
+  #kzx-root .ai-decor.d1 { top: -12px; right: 16px; }
+  #kzx-root .ai-decor.d2 { bottom: 16px; left: -12px; }
+
+  /* PLATFORMS */
+  #kzx-root .platforms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 880px) { #kzx-root .platforms { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { #kzx-root .platforms { grid-template-columns: 1fr; } }
+  #kzx-root .platform { background: white; border: 2px solid var(--ink); border-radius: 16px; padding: 18px; text-decoration: none; color: inherit; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s; display: block; }
+  #kzx-root .platform:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+  #kzx-root .platform-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  #kzx-root .platform-logo { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; border: 2px solid var(--ink); }
+  #kzx-root .platform-meta b { display: block; font-size: 14px; font-weight: 700; }
+  #kzx-root .platform-meta span { font-size: 11px; color: var(--ink-mute); }
+  #kzx-root .platform p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  #kzx-root .platform-cta { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--berry-deep); }
+
+  /* TIPS */
+  #kzx-root .tip-box { background: var(--cream-2); border: 2px solid var(--ink); border-radius: 18px; padding: 24px; box-shadow: 5px 5px 0 var(--ink); display: flex; gap: 18px; align-items: flex-start; }
+  @media (max-width: 600px) { #kzx-root .tip-box { flex-direction: column; } }
+  #kzx-root .tip-emoji { font-size: 44px; line-height: 1; flex-shrink: 0; }
+  #kzx-root .tip-box h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
+  #kzx-root .tip-box p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+  #kzx-root .tip-box ul { margin: 12px 0 0; padding-left: 20px; color: var(--ink-soft); font-size: 13px; }
+  #kzx-root .tip-box ul li { margin-bottom: 5px; }
+
+  /* TOAST */
+  #kzx-root .toast { position: fixed; top: 80px; right: 20px; background: white; border: 3px solid var(--ink); border-radius: 14px; padding: 12px 16px; box-shadow: 5px 5px 0 var(--ink); z-index: 100; display: flex; align-items: center; gap: 12px; transform: translateX(140%); transition: transform .4s cubic-bezier(0.34, 1.56, 0.64, 1); max-width: 280px; }
+  #kzx-root .toast.show { transform: translateX(0); }
+  #kzx-root .toast-emoji { font-size: 28px; line-height: 1; background: var(--sun); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--ink); flex-shrink: 0; }
+  #kzx-root .toast-text b { display: block; font-size: 13px; font-weight: 700; }
+  #kzx-root .toast-text span { font-size: 11px; color: var(--ink-mute); }
+
+  /* FOOTER */
+  #kzx-root .footer { background: var(--ink); color: var(--cream); padding: 36px 0 22px; text-align: center; margin-top: 30px; }
+  #kzx-root .footer h3 { font-size: 26px; color: var(--sun); margin: 0 0 10px; font-weight: 800; }
+  #kzx-root .footer p { color: rgba(255,249,237,0.7); margin: 0 auto 14px; max-width: 380px; font-size: 13px; }
+  #kzx-root .footer .links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; font-size: 12px; }
+  #kzx-root .footer .links a { color: var(--cream); text-decoration: none; opacity: 0.8; }
+  #kzx-root .footer .links a:hover { opacity: 1; color: var(--sun); }
+  #kzx-root .footer .copyright { margin-top: 18px; font-size: 11px; color: rgba(255,249,237,0.5); }
+</style>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a2540" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>
+        </svg>
+      </span>
+      小知星
+      <span style="font-weight:400;font-size:12px;color:var(--ink-mute);margin-left:4px;">学习伙伴</span>
+    </div>
+    <div class="nav-links">
+      <a href="#kzx-focus">专注计时</a>
+      <a href="#kzx-subjects">学科资源</a>
+      <a href="#kzx-offline">屏幕之外</a>
+      <a href="https://www.coze.cn/store/agent/7623978712010244136?bot_id=true" target="_blank">AI 助手</a>
+      <a href="#kzx-platforms">推荐平台</a>
+      <span class="nav-badge">⭐ <span class="star-count" id="kzxStarCount">0</span></span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="hero-deco d1">📚</span>
+  <span class="hero-deco d2">✨</span>
+  <span class="hero-deco d3">🚀</span>
+  <span class="hero-deco d4">🌟</span>
+  <div class="container">
+    <div>
+      <span class="hero-greet"><span class="wave">👋</span> <span id="kzxGreet">嗨，欢迎来到小知星</span></span>
+      <span class="theme-badge"><span id="kzxThemeIcon">🌱</span> <span id="kzxThemeText">本月主题：观察身边的春天</span></span>
+    </div>
+    <h1><span class="accent">课前预习</span>，<span class="accent">课后复习</span><br>都从这里开始 ✏️</h1>
+    <p class="hero-lede">
+      这是一个为小学和初中同学准备的 <strong>自主学习伙伴</strong>。
+      不知道学什么？怎么学？找不到好资源？没关系——选一个场景，开始今天的学习吧！
+    </p>
+    <div class="scenes">
+      <div class="scene-card" data-jump="kzx-focus">
+        <span class="scene-emoji">⏱</span>
+        <div class="scene-text"><b>专注计时</b><span>开个番茄钟，集中 25 分钟</span></div>
+      </div>
+      <div class="scene-card" data-jump="kzx-subjects">
+        <span class="scene-emoji">📚</span>
+        <div class="scene-text"><b>学科资源</b><span>预习/复习，按学科找</span></div>
+      </div>
+      <div class="scene-card" data-jump="kzx-offline">
+        <span class="scene-emoji">🌳</span>
+        <div class="scene-text"><b>屏幕之外</b><span>放下屏幕，去做点什么</span></div>
+      </div>
+    </div>
+
+    <div class="daily-card">
+      <span class="daily-card-tag" id="kzxDailyTag">📅 今日推荐</span>
+      <h3 id="kzxDailyTitle">每日一题 · 思维小挑战</h3>
+      <div class="daily-content" id="kzxDailyContent">
+        一只青蛙在井底，井深 10 米。它白天往上爬 3 米，晚上滑下 2 米。请问青蛙第几天能爬出井口？
+      </div>
+      <div class="daily-meta">
+        <span class="pill" id="kzxDailyMeta1">🧠 数学思维</span>
+        <span class="pill" id="kzxDailyMeta2">⏱ 5 分钟</span>
+        <span class="pill" id="kzxDailyMeta3">🎯 适合 3-6 年级</span>
+      </div>
+      <div class="daily-actions">
+        <a class="daily-btn" href="https://www.coze.cn/store/agent/7623978712010244136?bot_id=true" target="_blank" onclick="kzxAwardStars(1, '勤思好问，开启探索！')">问问 AI 思路 💡</a>
+        <button class="daily-btn secondary" onclick="kzxRollDaily()">换一个 🔄</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="kzx-focus" class="pomodoro-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">⏱ 第 1 步 · 学会专注</span>
+      <h2 class="section-title">先定个小目标，专注 25 分钟</h2>
+      <p class="section-lede">用番茄钟陪你学习。每完成一次专注，⭐ 收获 1 颗星。</p>
+    </div>
+    <div class="pomodoro-wrap">
+      <div class="pomo-card">
+        <div class="pomo-target">
+          <input type="text" id="kzxPomoGoal" placeholder="今天我想学什么呢？比如：复习圆的面积" maxlength="40" />
+        </div>
+        <div class="pomo-presets">
+          <span class="pomo-preset active" data-min="25">学 25 分钟</span>
+          <span class="pomo-preset" data-min="15">学 15 分钟</span>
+          <span class="pomo-preset" data-min="45">学 45 分钟</span>
+        </div>
+        <div class="timer-display">
+          <div class="timer-circle" id="kzxTimerCircle">
+            <div>
+              <div class="timer-time" id="kzxTimerTime">25:00</div>
+              <div class="timer-label" id="kzxTimerLabel">准备开始</div>
+            </div>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button class="timer-btn" id="kzxTimerStart">开始 ▶</button>
+          <button class="timer-btn secondary" id="kzxTimerPause" disabled>暂停 ⏸</button>
+          <button class="timer-btn secondary" id="kzxTimerReset">重置 ↻</button>
+        </div>
+        <div class="study-log">
+          今天专注 <b><span id="kzxTodayMin">0</span></b> 分钟 ·
+          累计 <b><span id="kzxTotalSess">0</span></b> 个番茄钟
+        </div>
+      </div>
+      <div class="pomo-text">
+        <h2>🍅 25 分钟之后，<br>世界都安静了。</h2>
+        <p>这是诺贝尔奖得主、专注力研究者们都推荐的方法——把任务切成小块，让大脑不害怕开始。</p>
+        <ul class="pomo-tips">
+          <li><span class="check">1</span> <span><b>写下目标。</b>越具体越好，"复习圆"不如"复习圆的面积公式"。</span></li>
+          <li><span class="check">2</span> <span><b>把手机放远。</b>专注期间不要切换任务，看到通知不要点开。</span></li>
+          <li><span class="check">3</span> <span><b>休息 5 分钟。</b>站起来走走、喝口水，不要刷视频。</span></li>
+          <li><span class="check">4</span> <span><b>记录收获。</b>结束后用一句话告诉自己：今天最重要的 1 件事是什么。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kzx-subjects">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">📚 第 2 步 · 选学科</span>
+      <h2 class="section-title">今天想学什么？</h2>
+      <p class="section-lede">点一下学科卡片，下面就会展开为你精选的学习资源。</p>
+    </div>
+    <div class="subjects" id="kzxSubjectsGrid">
+      <div class="subject" data-key="chinese"><span class="subject-emoji">📖</span><div class="subject-name">语文</div><div class="subject-en">Chinese</div></div>
+      <div class="subject" data-key="math"><span class="subject-emoji">🔢</span><div class="subject-name">数学</div><div class="subject-en">Math</div></div>
+      <div class="subject" data-key="english"><span class="subject-emoji">🔤</span><div class="subject-name">英语</div><div class="subject-en">English</div></div>
+      <div class="subject" data-key="science"><span class="subject-emoji">🔬</span><div class="subject-name">科学</div><div class="subject-en">Science</div><span class="badge">含理化生</span></div>
+      <div class="subject" data-key="history"><span class="subject-emoji">🏛️</span><div class="subject-name">历史</div><div class="subject-en">History</div></div>
+      <div class="subject" data-key="geography"><span class="subject-emoji">🌍</span><div class="subject-name">地理</div><div class="subject-en">Geography</div></div>
+      <div class="subject" data-key="art"><span class="subject-emoji">🎨</span><div class="subject-name">艺术</div><div class="subject-en">Art &amp; Music</div></div>
+      <div class="subject" data-key="info"><span class="subject-emoji">💻</span><div class="subject-name">信息科技</div><div class="subject-en">Tech</div></div>
+    </div>
+    <div class="subject-panel" id="kzxSubjectPanel">
+      <div class="panel-head">
+        <div class="panel-emoji" id="kzxPanelEmoji">📖</div>
+        <div>
+          <h3 id="kzxPanelTitle">语文</h3>
+          <p id="kzxPanelSub">阅读、写作、古诗文 —— 精选资源</p>
+        </div>
+        <button class="panel-close" id="kzxPanelClose">✕</button>
+      </div>
+      <ul class="resource-list" id="kzxPanelList"></ul>
+    </div>
+
+    <!-- 学完一段，写一句小结 -->
+    <div class="reflection-bar">
+      <div class="reflection-bar-head">
+        <span class="reflection-icon">📝</span>
+        <div>
+          <b>学完一段，写下今日小结</b>
+          <span>用一句话记下来，比看 10 分钟视频更有用</span>
+        </div>
+      </div>
+      <textarea class="reflection-input" id="kzxReflection1" placeholder="今天最大的收获是什么？比如：'我学会了用比喻句让作文更生动'"></textarea>
+      <div class="reflection-actions">
+        <button class="reflection-save" data-input="kzxReflection1">保存 +1⭐</button>
+        <span class="reflection-history" data-target="kzxReflList1">查看历史 ▾</span>
+      </div>
+      <div class="history-list" id="kzxReflList1"></div>
+    </div>
+  </div>
+</section>
+
+<section id="kzx-offline" class="offline-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">🌳 第 3 步 · 屏幕之外</span>
+      <h2 class="section-title">学习，不是只能在屏幕里发生</h2>
+      <p class="section-lede">真正的好学习，是把学到的东西用到生活中。今天，放下屏幕去试试这个 ↓</p>
+    </div>
+    <div class="offline-wrap">
+      <div class="offline-text">
+        <h2>每天 <em>一个小挑战</em><br>世界就是教室 🌍</h2>
+        <p>电脑和书本能教你知识，但<strong>触摸、观察、对话、动手做</strong>才能让知识变成你自己的。下面这些事情，今天选一个去做吧——</p>
+        <ul>
+          <li>每完成一个挑战，得 ⭐ 1 颗星</li>
+          <li>不需要工具、不花钱、不超过 15 分钟</li>
+          <li>做完可以告诉小知星，让 AI 帮你记下来</li>
+        </ul>
+      </div>
+      <div class="offline-card">
+        <span class="offline-tag" id="kzxOfflineTag">🌟 今日挑战</span>
+        <div class="offline-emoji" id="kzxOfflineEmoji">🌿</div>
+        <h3 id="kzxOfflineTitle">找一种你叫不出名字的植物</h3>
+        <div class="desc" id="kzxOfflineDesc">走到楼下、阳台、或上学路上，找一种你不知道名字的植物，仔细观察它：叶子是什么形状？有几瓣花？回来后画下来，或者拍照问问小知星它叫什么。</div>
+        <div class="offline-meta">
+          <span class="pill" id="kzxOfflineMeta1">🔬 自然观察</span>
+          <span class="pill" id="kzxOfflineMeta2">⏱ 10 分钟</span>
+          <span class="pill" id="kzxOfflineMeta3">🎯 全年级</span>
+        </div>
+        <div class="offline-actions">
+          <button class="offline-btn" id="kzxOfflineDone">我做完啦 ✓</button>
+          <button class="offline-btn secondary" id="kzxOfflineRoll">换一个 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 屏幕之外完成后，写一句感受 -->
+    <div class="reflection-bar light">
+      <div class="reflection-bar-head">
+        <span class="reflection-icon">🌿</span>
+        <div>
+          <b>做完挑战，记下你的感受</b>
+          <span>看到了什么？想到了什么？写一两句就行</span>
+        </div>
+      </div>
+      <textarea class="reflection-input" id="kzxReflection2" placeholder="比如：'今天看到一只蚂蚁搬比自己大三倍的饼干，它居然成功了！'"></textarea>
+      <div class="reflection-actions">
+        <button class="reflection-save" data-input="kzxReflection2">保存 +1⭐</button>
+        <span class="reflection-history" data-target="kzxReflList2">查看历史 ▾</span>
+      </div>
+      <div class="history-list" id="kzxReflList2"></div>
+    </div>
+  </div>
+</section>
+
+<section id="kzx-ai" class="ai-section">
+  <div class="container">
+    <div class="ai-wrap">
+      <div class="ai-text">
+        <span class="section-eyebrow">🤖 AI 助手</span>
+        <h2>不知道学啥？问问<em>小知星</em>！</h2>
+        <p>找不到合适资源？听不懂某个知识点？想知道这道题怎么思考？点下面的按钮，AI 学习小助手随时在线。<br>
+        <small style="color:var(--ink-mute);">⚠️ 小知星不会直接给你作业的答案哦，但会帮你想清楚思路。</small></p>
+        <div class="ai-bubbles">
+          <span class="ai-bubble" onclick="window.open('https://www.coze.cn/store/agent/7623978712010244136?bot_id=true')">📐 推荐预习资源</span>
+          <span class="ai-bubble" onclick="window.open('https://www.coze.cn/store/agent/7623978712010244136?bot_id=true')">🔁 帮我复习</span>
+          <span class="ai-bubble" onclick="window.open('https://www.coze.cn/store/agent/7623978712010244136?bot_id=true')">🌟 拓展兴趣</span>
+          <span class="ai-bubble" onclick="window.open('https://www.coze.cn/store/agent/7623978712010244136?bot_id=true')">💡 题目卡住了</span>
+          <span class="ai-bubble" onclick="window.open('https://www.coze.cn/store/agent/7623978712010244136?bot_id=true')">📖 推荐课外书</span>
+        </div>
+        <a class="ai-cta" href="https://www.coze.cn/store/agent/7623978712010244136?bot_id=true" target="_blank">
+          <span class="pulse"></span>
+          打开 AI 小助手聊一聊 →
+        </a>
+
+        <!-- AI 助手页面的跳转快捷入口 -->
+        <div class="ai-shortcuts">
+          <span class="ai-shortcuts-label">聊完想接着学？</span>
+          <a class="ai-shortcut-btn" href="#kzx-focus" data-jump="kzx-focus">
+            <span>⏱</span>
+            <div><b>开个番茄钟</b><span>专注 25 分钟</span></div>
+          </a>
+          <a class="ai-shortcut-btn" href="#kzx-subjects" data-jump="kzx-subjects">
+            <span>📚</span>
+            <div><b>找学习资源</b><span>按学科挑选</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="ai-mascot">
+        <span class="ai-decor d1">⭐</span>
+        <span class="ai-decor d2">💡</span>
+        <div class="ai-mascot-face">
+          <div class="cheek l"></div>
+          <div class="cheek r"></div>
+          <div class="mouth"></div>
+        </div>
+        <div class="ai-mascot-label">小知星<span>你的学习小伙伴 · 24 小时在线</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kzx-platforms">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">⭐ 收藏好平台</span>
+      <h2 class="section-title">这些官方学习平台，建议收藏</h2>
+      <p class="section-lede">免费、权威、安全 —— 适合中小学生长期使用。</p>
+    </div>
+    <div class="platforms">
+      <a class="platform" href="https://basic.smartedu.cn/" target="_blank" rel="noopener">
+        <div class="platform-head"><div class="platform-logo" style="background:#fff3dd;">🇨🇳</div><div class="platform-meta"><b>国家中小学智慧教育平台</b><span>教育部 · 全学科</span></div></div>
+        <p>教育部官方平台，按教材版本提供同步课程视频、电子课本、作业习题，全部免费。</p>
+        <span class="platform-cta">去看看 →</span>
+      </a>
+      <a class="platform" href="https://www.cdstm.cn/" target="_blank" rel="noopener">
+        <div class="platform-head"><div class="platform-logo" style="background:#e6f5e1;">🔬</div><div class="platform-meta"><b>中国数字科技馆</b><span>中国科协主办</span></div></div>
+        <p>科普视频、虚拟科技馆、动手实验，让科学课变得超有意思。</p>
+        <span class="platform-cta">去看看 →</span>
+      </a>
+      <a class="platform" href="https://www.dpm.org.cn/" target="_blank" rel="noopener">
+        <div class="platform-head"><div class="platform-logo" style="background:#fce4cc;">🏯</div><div class="platform-meta"><b>故宫博物院</b><span>数字文物库 · 历史</span></div></div>
+        <p>在线逛故宫、看文物高清图，学历史的同时认识中华文明。</p>
+        <span class="platform-cta">去看看 →</span>
+      </a>
+      <a class="platform" href="https://www.nlc.cn/" target="_blank" rel="noopener">
+        <div class="platform-head"><div class="platform-logo" style="background:#e3f4ff;">📚</div><div class="platform-meta"><b>国家图书馆</b><span>少儿馆 · 阅读资源</span></div></div>
+        <p>大量儿童电子书、有声故事、传统文化主题资源，免费阅读。</p>
+        <span class="platform-cta">去看看 →</span>
+      </a>
+      <a class="platform" href="https://kids.cctv.com/" target="_blank" rel="noopener">
+        <div class="platform-head"><div class="platform-logo" style="background:#ffe7eb;">📺</div><div class="platform-meta"><b>央视少儿</b><span>CCTV · 综合</span></div></div>
+        <p>央视出品的少儿频道节目库，纪录片、科普栏目、动画都很优质。</p>
+        <span class="platform-cta">去看看 →</span>
+      </a>
+      <a class="platform" href="https://www.xuexi.cn/" target="_blank" rel="noopener">
+        <div class="platform-head"><div class="platform-logo" style="background:#efe4ff;">🇨🇳</div><div class="platform-meta"><b>学习强国</b><span>综合学习平台</span></div></div>
+        <p>有专门的"教育"和"少年"频道，包含大量公开课、纪录片和文化内容。</p>
+        <span class="platform-cta">去看看 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="kzx-tips">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">💌 小提醒</span>
+      <h2 class="section-title">给家长和老师的话</h2>
+    </div>
+    <div class="tip-box">
+      <div class="tip-emoji">🌱</div>
+      <div>
+        <h3>把"自主学习"还给孩子</h3>
+        <p>这个网站希望成为孩子主动找资源、主动提问的入口，而不是又一个被动观看的"网课平台"。</p>
+        <ul>
+          <li><strong>陪伴第一次使用</strong>，约定番茄钟时长（25 分钟很合适），之后让孩子自己掌控</li>
+          <li><strong>鼓励孩子向 AI 问"我哪里不懂"</strong>，而不是直接要答案；星星是给孩子的小奖励，不是家长的考核指标</li>
+          <li><strong>"屏幕之外"挑战值得每天做</strong>——让孩子知道，学习不止在屏幕里发生</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <div class="container">
+    <h3>小知星 · 一起去学习吧 ✨</h3>
+    <p>为义务教育阶段同学准备的自主学习伙伴，让学习更轻松、更专注、更有趣。</p>
+    <div class="links">
+      <a href="#kzx-focus">专注计时</a>
+      <a href="#kzx-subjects">学科资源</a>
+      <a href="#kzx-offline">屏幕之外</a>
+      <a href="https://www.coze.cn/store/agent/7623978712010244136?bot_id=true" target="_blank">AI 小助手</a>
+      <a href="#kzx-platforms">推荐平台</a>
+      <a href="#kzx-tips">家长老师</a>
+    </div>
+    <div class="copyright">© 2026 小知星学习资源站 · 公益教育项目</div>
+  </div>
+</div>
+
+<!-- 数字素养 浮动按钮 -->
+<button class="lit-fab" id="kzxLitFab" title="网络小知识 · 学会用网">
+  🛡
+  <span class="fab-pulse">!</span>
+</button>
+
+<!-- 数字素养 弹窗 -->
+<div class="lit-overlay" id="kzxLitOverlay">
+  <div class="lit-popup">
+    <button class="lit-popup-close" id="kzxLitClose">✕</button>
+    <h3>🛡 网上看到的，都能信吗？</h3>
+    <p class="lit-sub">学会用网络，比会用手机更重要。点下面的小标签学一条 ↓</p>
+
+    <div class="lit-tabs" id="kzxLitTabs">
+      <button class="lit-tab active" data-lit="check">🔍 三句话</button>
+      <button class="lit-tab" data-lit="ai">🤖 AI 用法</button>
+      <button class="lit-tab" data-lit="privacy">🔒 隐私</button>
+      <button class="lit-tab" data-lit="screen">📱 不沉迷</button>
+      <button class="lit-tab" data-lit="title">⚠️ 标题党</button>
+      <button class="lit-tab" data-lit="kind">💬 友善</button>
+    </div>
+
+    <div class="lit-content active" data-lit="check">
+      <div class="lit-emoji-big">🔍</div>
+      <h4>看到信息，先问三句话</h4>
+      <p>不是所有"网上说的"都是对的。养成习惯，遇到一条信息先在心里问：</p>
+      <div class="tip-box"><b>① 是谁说的？</b><br><b>② 他凭什么说？</b><br><b>③ 还有别人这么说吗？</b></div>
+    </div>
+    <div class="lit-content" data-lit="ai">
+      <div class="lit-emoji-big">🤖</div>
+      <h4>AI 是助手，不是答案机</h4>
+      <p>AI 会帮你想问题，但作业的答案不能直接抄。AI 也会"编"——它说的人名、数据，要自己再查一查。</p>
+      <div class="tip-box"><b>正确用法：</b>"我哪里不懂？"<br><b>错误用法：</b>"帮我把作业写完。"</div>
+    </div>
+    <div class="lit-content" data-lit="privacy">
+      <div class="lit-emoji-big">🔒</div>
+      <h4>保护好"数字脚印"</h4>
+      <p>你的真名、学校、家庭住址、手机号、照片——在网上都不要随便填、随便发。陌生人的链接不要点。</p>
+      <div class="tip-box"><b>记住：</b>网上认识的人不一定是孩子，遇到事情第一时间告诉爸妈或老师。</div>
+    </div>
+    <div class="lit-content" data-lit="screen">
+      <div class="lit-emoji-big">📱</div>
+      <h4>不被屏幕"绑架"</h4>
+      <p>手机和平板的设计就是想让你一直刷。学会自己定规矩：什么时候用、用多久、用来做什么。</p>
+      <div class="tip-box"><b>小窍门：</b>把娱乐 App 放进文件夹深处，把学习工具放在第一屏。</div>
+    </div>
+    <div class="lit-content" data-lit="title">
+      <div class="lit-emoji-big">⚠️</div>
+      <h4>认出"标题党"</h4>
+      <p>看到"震惊！"、"99% 的人都不知道"、"必看"这种标题，先别急着相信。情绪化的标题，往往内容质量很差。</p>
+      <div class="tip-box"><b>越严肃的内容，标题越平静。</b>权威机构和真正的专家，不会靠夸张吸引你。</div>
+    </div>
+    <div class="lit-content" data-lit="kind">
+      <div class="lit-emoji-big">💬</div>
+      <h4>友善上网，做一个好人</h4>
+      <p>屏幕另一边也是一个真实的人。打字之前想一想：这句话当面对着同学说出来，会不会很伤人？</p>
+      <div class="tip-box"><b>原则：</b>不传谣、不骂人、不嘲笑、不孤立同学。看到不对的事，要勇敢告诉大人。</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="kzxToast">
+  <div class="toast-emoji" id="kzxToastEmoji">⭐</div>
+  <div class="toast-text">
+    <b id="kzxToastTitle">+1 颗星！</b>
+    <span id="kzxToastMsg">完成一次专注 25 分钟</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root = document.getElementById('kzx-root');
+  if (!root) return;
+
+  // ====== 时段问候 ======
+  var hr = new Date().getHours();
+  var greet = '嗨，欢迎来到小知星';
+  if (hr < 6) greet = '夜深啦，记得早点休息 🌙';
+  else if (hr < 11) greet = '早安！开启今天的学习吧 ☀️';
+  else if (hr < 13) greet = '中午好，午休一下再学也行 🍱';
+  else if (hr < 18) greet = '下午好，今天进展如何？☕';
+  else if (hr < 22) greet = '晚上好，劳逸结合最重要 ✨';
+  else greet = '晚啦，复习一下就早点睡 🌙';
+  document.getElementById('kzxGreet').textContent = greet;
+
+  // ====== 本月主题 ======
+  var monthThemes = [
+    { icon: '🌸', text: '本月主题：观察身边的春天' },
+    { icon: '❤️', text: '本月主题：表达对家人的爱' },
+    { icon: '🌱', text: '本月主题：种一颗种子' },
+    { icon: '📖', text: '本月主题：读一本课外书' },
+    { icon: '🌳', text: '本月主题：到自然里去玩' },
+    { icon: '🎨', text: '本月主题：动手做点东西' },
+    { icon: '🌊', text: '本月主题：暑期阅读计划' },
+    { icon: '🔭', text: '本月主题：抬头看看天空' },
+    { icon: '🍂', text: '本月主题：观察季节的变化' },
+    { icon: '🇨🇳', text: '本月主题：了解一段中国历史' },
+    { icon: '✏️', text: '本月主题：写一篇真情的作文' },
+    { icon: '✨', text: '本月主题：回顾一年的成长' }
+  ];
+  var m = new Date().getMonth();
+  document.getElementById('kzxThemeIcon').textContent = monthThemes[m].icon;
+  document.getElementById('kzxThemeText').textContent = monthThemes[m].text;
+
+  // ====== 数据存储 ======
+  var STORE = 'kzx_data_v1';
+  function loadData() {
+    try { return JSON.parse(localStorage.getItem(STORE)) || {}; }
+    catch(e) { return {}; }
+  }
+  function saveData(d) {
+    try { localStorage.setItem(STORE, JSON.stringify(d)); } catch(e) {}
+  }
+  function getToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+  }
+
+  function refreshStats() {
+    var d = loadData();
+    var today = getToday();
+    document.getElementById('kzxStarCount').textContent = d.stars || 0;
+    document.getElementById('kzxTodayMin').textContent = (d.daily && d.daily[today]) ? (d.daily[today].minutes || 0) : 0;
+    document.getElementById('kzxTotalSess').textContent = d.sessions || 0;
+  }
+
+  function showToast(emoji, title, msg) {
+    var t = document.getElementById('kzxToast');
+    document.getElementById('kzxToastEmoji').textContent = emoji;
+    document.getElementById('kzxToastTitle').textContent = title;
+    document.getElementById('kzxToastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 3500);
+  }
+
+  function awardStars(n, msg) {
+    var d = loadData();
+    d.stars = (d.stars || 0) + n;
+    saveData(d);
+    refreshStats();
+    showToast('⭐', '+' + n + ' 颗星！', msg);
+    if (d.stars === 1) setTimeout(function(){ showToast('🌱','第一颗星！','小知星在为你高兴~'); }, 3700);
+    else if (d.stars === 5) setTimeout(function(){ showToast('🏅','坚持徽章','累计 5 颗星，了不起！'); }, 3700);
+    else if (d.stars === 10) setTimeout(function(){ showToast('🌟','小学霸徽章','10 颗星！你超棒'); }, 3700);
+    else if (d.stars === 25) setTimeout(function(){ showToast('🚀','学习火箭','25 颗星！自学小达人'); }, 3700);
+  }
+  // 暴露给行内 onclick 用
+  window.kzxAwardStars = awardStars;
+
+  // ====== 番茄钟 ======
+  var timerMin = 25, timerSec = 0, timerInt = null, isRunning = false, isBreak = false;
+  function updateTimer() {
+    var mm = String(timerMin).padStart(2, '0');
+    var ss = String(timerSec).padStart(2, '0');
+    document.getElementById('kzxTimerTime').textContent = mm + ':' + ss;
+  }
+  function setLabel(t) { document.getElementById('kzxTimerLabel').textContent = t; }
+
+  document.getElementById('kzxTimerStart').addEventListener('click', function() {
+    if (isRunning) return;
+    isRunning = true;
+    document.getElementById('kzxTimerStart').disabled = true;
+    document.getElementById('kzxTimerPause').disabled = false;
+    document.getElementById('kzxTimerCircle').classList.add('running');
+    if (isBreak) document.getElementById('kzxTimerCircle').classList.add('break');
+    setLabel(isBreak ? '休息中…' : '专注中…');
+    timerInt = setInterval(function() {
+      if (timerSec === 0) {
+        if (timerMin === 0) { finishTimer(); return; }
+        timerMin--; timerSec = 59;
+      } else timerSec--;
+      updateTimer();
+    }, 1000);
+  });
+
+  document.getElementById('kzxTimerPause').addEventListener('click', function() {
+    if (!isRunning) return;
+    isRunning = false;
+    clearInterval(timerInt);
+    document.getElementById('kzxTimerStart').disabled = false;
+    document.getElementById('kzxTimerPause').disabled = true;
+    document.getElementById('kzxTimerCircle').classList.remove('running');
+    setLabel('已暂停');
+  });
+
+  document.getElementById('kzxTimerReset').addEventListener('click', function() {
+    isRunning = false; isBreak = false;
+    clearInterval(timerInt);
+    var active = root.querySelector('.pomo-preset.active');
+    timerMin = active ? parseInt(active.dataset.min) : 25;
+    timerSec = 0; updateTimer();
+    document.getElementById('kzxTimerStart').disabled = false;
+    document.getElementById('kzxTimerPause').disabled = true;
+    document.getElementById('kzxTimerCircle').classList.remove('running','break');
+    setLabel('准备开始');
+  });
+
+  function finishTimer() {
+    clearInterval(timerInt);
+    isRunning = false;
+    document.getElementById('kzxTimerStart').disabled = false;
+    document.getElementById('kzxTimerPause').disabled = true;
+    if (!isBreak) {
+      var goal = document.getElementById('kzxPomoGoal').value.trim();
+      var minutes = parseInt(root.querySelector('.pomo-preset.active').dataset.min);
+      var d = loadData(); var today = getToday();
+      d.daily = d.daily || {};
+      d.daily[today] = d.daily[today] || { minutes: 0 };
+      d.daily[today].minutes += minutes;
+      d.sessions = (d.sessions || 0) + 1;
+      saveData(d);
+      awardStars(1, '完成 ' + minutes + ' 分钟专注' + (goal ? '：' + goal : ''));
+      isBreak = true; timerMin = 5; timerSec = 0;
+      updateTimer(); setLabel('该休息一下啦');
+      document.getElementById('kzxTimerCircle').classList.add('break');
+    } else {
+      isBreak = false;
+      var active = root.querySelector('.pomo-preset.active');
+      timerMin = active ? parseInt(active.dataset.min) : 25;
+      timerSec = 0;
+      updateTimer(); setLabel('休息结束，继续吗？');
+      document.getElementById('kzxTimerCircle').classList.remove('break');
+    }
+  }
+
+  root.querySelectorAll('.pomo-preset').forEach(function(p) {
+    p.addEventListener('click', function() {
+      if (isRunning) return;
+      root.querySelectorAll('.pomo-preset').forEach(function(x){ x.classList.remove('active'); });
+      p.classList.add('active');
+      timerMin = parseInt(p.dataset.min); timerSec = 0;
+      updateTimer();
+    });
+  });
+
+  // ====== 学习反思（支持多个反思条共享同一份数据） ======
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function renderHistoryInto(listEl) {
+    var d = loadData();
+    var refs = d.reflections || [];
+    if (refs.length === 0) {
+      listEl.innerHTML = '<div class="history-empty">还没有记录哦，写一句开始吧 ✏️</div>';
+    } else {
+      listEl.innerHTML = refs.slice(0, 10).map(function(r) {
+        return '<div class="history-item"><div class="date">' + r.date + '</div>' + escapeHtml(r.text) + '</div>';
+      }).join('');
+    }
+  }
+
+  // 所有 .reflection-save 按钮共享同一套逻辑
+  root.querySelectorAll('.reflection-save').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var inputId = btn.dataset.input;
+      var input = document.getElementById(inputId);
+      if (!input) return;
+      var text = input.value.trim();
+      if (!text) {
+        alert('写点什么再保存呀，哪怕是一两个字也行 😊');
+        return;
+      }
+      var d = loadData();
+      d.reflections = d.reflections || [];
+      d.reflections.unshift({
+        date: new Date().toLocaleDateString('zh-CN'),
+        ts: Date.now(),
+        text: text
+      });
+      if (d.reflections.length > 30) d.reflections = d.reflections.slice(0, 30);
+      saveData(d);
+      input.value = '';
+      awardStars(1, '记下收获，是真正的"学会"！');
+      // 刷新所有打开的历史列表
+      root.querySelectorAll('.history-list.open').forEach(function(l){ renderHistoryInto(l); });
+    });
+  });
+
+  // 所有 .reflection-history 切换按钮
+  root.querySelectorAll('.reflection-history').forEach(function(toggle) {
+    toggle.addEventListener('click', function() {
+      var targetId = toggle.dataset.target;
+      var list = document.getElementById(targetId);
+      if (!list) return;
+      list.classList.toggle('open');
+      if (list.classList.contains('open')) {
+        renderHistoryInto(list);
+        toggle.textContent = '收起 ▴';
+      } else {
+        toggle.textContent = '查看历史 ▾';
+      }
+    });
+  });
+
+  // ====== 数字素养弹窗 ======
+  var litFab = document.getElementById('kzxLitFab');
+  var litOverlay = document.getElementById('kzxLitOverlay');
+  var litClose = document.getElementById('kzxLitClose');
+  var litTabs = root.querySelectorAll('.lit-tab');
+  var litContents = root.querySelectorAll('.lit-content');
+
+  litFab.addEventListener('click', function() {
+    litOverlay.classList.add('open');
+    // 把 fab-pulse 小红点去掉（用户已经看过）
+    var p = litFab.querySelector('.fab-pulse');
+    if (p) p.style.display = 'none';
+    var d = loadData(); d.litSeen = true; saveData(d);
+  });
+  litClose.addEventListener('click', function() {
+    litOverlay.classList.remove('open');
+  });
+  litOverlay.addEventListener('click', function(e) {
+    if (e.target === litOverlay) litOverlay.classList.remove('open');
+  });
+  litTabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var key = tab.dataset.lit;
+      litTabs.forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      litContents.forEach(function(c) {
+        if (c.dataset.lit === key) c.classList.add('active');
+        else c.classList.remove('active');
+      });
+    });
+  });
+  // 如果用户已经看过，去掉小红点
+  var savedData = loadData();
+  if (savedData.litSeen) {
+    var p = litFab.querySelector('.fab-pulse');
+    if (p) p.style.display = 'none';
+  }
+
+  // ====== 每日推荐 ======
+  var dailyPool = [
+    { tag:'📅 每日一题', title:'数学思维 · 青蛙爬井', content:'一只青蛙在井底，井深 10 米。它白天往上爬 3 米，晚上滑下 2 米。请问青蛙第几天能爬出井口？', meta:['🧠 数学思维','⏱ 5 分钟','🎯 适合 3-6 年级'] },
+    { tag:'📚 每日一句', title:'古诗一句 · 王之涣', content:'欲穷千里目，更上一层楼。<br><small style="color:var(--ink-mute)">想看到更远的风景，就要登得更高。</small>', meta:['📖 古诗文','⏱ 2 分钟','🎯 全年级'] },
+    { tag:'🌍 每日见识', title:'冷知识 · 蜜蜂的舞蹈', content:'蜜蜂找到花朵后，会回到蜂巢跳"8 字舞"告诉同伴方向：转圈的角度代表花在太阳的哪边，跳舞的时间代表距离远近。', meta:['🐝 自然','⏱ 3 分钟','🎯 全年级'] },
+    { tag:'🔤 每日单词', title:'每日 5 词 · 颜色家族', content:'crimson 深红 / azure 天蓝 / amber 琥珀色 / ivory 象牙白 / olive 橄榄绿。<br><small style="color:var(--ink-mute)">英语里的颜色不止 red blue —— 试试用这些词形容今天看到的事物。</small>', meta:['🔤 英语','⏱ 3 分钟','🎯 5-9 年级'] },
+    { tag:'🔬 每日实验', title:'5 分钟小实验 · 神奇的盐水', content:'拿一个鸡蛋放进清水里——它会沉下去。在水里加 5 勺盐，搅匀，再放鸡蛋——它会浮起来！这就是死海能让人浮起来的原因。', meta:['🔬 科学','⏱ 5 分钟','🎯 全年级'] },
+    { tag:'🏛 历史小故事', title:'你知道吗 · 司马光', content:'我们都知道"司马光砸缸"的故事，但你知道吗：长大后的司马光花了 19 年，写出了《资治通鉴》—— 一部 300 多万字的历史书。<br><small style="color:var(--ink-mute)">小时候机智，长大后专注。这是更值得学的故事。</small>', meta:['🏛 历史','⏱ 3 分钟','🎯 4-9 年级'] },
+    { tag:'🎨 每日艺术', title:'看一幅名画 · 星空', content:'梵高在精神病院的窗户前画下了《星空》。漩涡状的星空，弯弯的月亮，安静的小村庄——后来这幅画成了世界上被复制最多的画之一。', meta:['🎨 艺术','⏱ 3 分钟','🎯 全年级'] },
+    { tag:'💡 思维小窍门', title:'学习方法 · 费曼技巧', content:'想检验自己有没有真的学会一个知识点？试试用最简单的话，把它讲给一个三年级的小朋友听。如果讲得清楚，你就是真的会了。', meta:['🧠 学习方法','⏱ 3 分钟','🎯 全年级'] }
+  ];
+  var dailyIdx = new Date().getDate() % dailyPool.length;
+  function renderDaily(idx) {
+    var d = dailyPool[idx];
+    document.getElementById('kzxDailyTag').textContent = d.tag;
+    document.getElementById('kzxDailyTitle').textContent = d.title;
+    document.getElementById('kzxDailyContent').innerHTML = d.content;
+    document.getElementById('kzxDailyMeta1').textContent = d.meta[0];
+    document.getElementById('kzxDailyMeta2').textContent = d.meta[1];
+    document.getElementById('kzxDailyMeta3').textContent = d.meta[2];
+  }
+  window.kzxRollDaily = function() {
+    dailyIdx = (dailyIdx + 1) % dailyPool.length;
+    renderDaily(dailyIdx);
+  };
+  renderDaily(dailyIdx);
+
+  // ====== 离线挑战 ======
+  var offlinePool = [
+    { emoji:'🌿', title:'找一种你叫不出名字的植物', desc:'走到楼下、阳台、或上学路上，找一种你不知道名字的植物，仔细观察它：叶子是什么形状？有几瓣花？回来后画下来，或者拍照问问小知星它叫什么。', meta:['🔬 自然观察','⏱ 10 分钟','🎯 全年级'] },
+    { emoji:'🍳', title:'帮家人做一顿简单的早餐', desc:'煎个鸡蛋、煮碗面、烤片面包——不会就问家人怎么做。学会照顾自己和家人，是最重要的"生活课"。', meta:['👨‍🍳 生活技能','⏱ 15 分钟','🎯 全年级'] },
+    { emoji:'📐', title:'量一量家里的"圆"', desc:'找 5 个家里的圆形物体（碗、杯子、硬币……），用线和尺子量出它们的周长和直径。算一算 周长 ÷ 直径 是多少？是不是都接近 3.14 ?', meta:['🔢 数学动手','⏱ 15 分钟','🎯 5-9 年级'] },
+    { emoji:'🗣', title:'给家人讲今天学到的一件事', desc:'用 3 分钟时间，把今天学到的一个新词、一道题、一个故事讲给爸妈或爷爷奶奶听。能讲清楚，才是真的会了。', meta:['💬 表达能力','⏱ 5 分钟','🎯 全年级'] },
+    { emoji:'🎨', title:'画一张今天的心情画', desc:'不需要画得像，只需要用颜色和线条表达今天的心情。开心是什么颜色？无聊呢？画完贴在房间里，每天画一张，一个月后回看会很有意思。', meta:['🎨 创造力','⏱ 10 分钟','🎯 1-6 年级'] },
+    { emoji:'📚', title:'读 10 页书，不用任何屏幕', desc:'选一本你喜欢的纸质书，安静地读 10 页。读完想想：哪一句话最打动你？为什么？把它抄在小本子上。', meta:['📖 深度阅读','⏱ 15 分钟','🎯 全年级'] },
+    { emoji:'👀', title:'描述窗外 5 件事', desc:'走到窗边，仔细观察 1 分钟。然后用 5 个完整的句子描述你看到的——什么颜色、什么形状、在动还是静止、有什么声音。这是写作高手的基本功。', meta:['✏️ 观察写作','⏱ 8 分钟','🎯 全年级'] },
+    { emoji:'🤝', title:'给同学打个电话或发条信息', desc:'问问 TA 今天过得怎么样、有没有什么开心或烦恼的事。学习很重要，朋友也是。一句关心，胜过 100 个表情包。', meta:['❤️ 情感连接','⏱ 5 分钟','🎯 全年级'] },
+    { emoji:'🚶', title:'到户外走 15 分钟，不带手机', desc:'到楼下、公园或附近走一走。专注感受脚步、风、阳光、声音。运动和户外是大脑最好的"重启键"。', meta:['🏃 身心健康','⏱ 15 分钟','🎯 全年级'] }
+  ];
+  var offlineIdx = (new Date().getDate() + 3) % offlinePool.length;
+  function renderOffline(idx) {
+    var o = offlinePool[idx];
+    document.getElementById('kzxOfflineEmoji').textContent = o.emoji;
+    document.getElementById('kzxOfflineTitle').textContent = o.title;
+    document.getElementById('kzxOfflineDesc').textContent = o.desc;
+    document.getElementById('kzxOfflineMeta1').textContent = o.meta[0];
+    document.getElementById('kzxOfflineMeta2').textContent = o.meta[1];
+    document.getElementById('kzxOfflineMeta3').textContent = o.meta[2];
+    var data = loadData();
+    var today = getToday();
+    var doneKey = today + ':' + idx;
+    var btn = document.getElementById('kzxOfflineDone');
+    if (data.offlineDone && data.offlineDone.indexOf(doneKey) >= 0) {
+      btn.textContent = '今天已完成 ✓';
+      btn.classList.add('done');
+      btn.disabled = true;
+    } else {
+      btn.textContent = '我做完啦 ✓';
+      btn.classList.remove('done');
+      btn.disabled = false;
+    }
+  }
+  document.getElementById('kzxOfflineRoll').addEventListener('click', function() {
+    offlineIdx = (offlineIdx + 1) % offlinePool.length;
+    renderOffline(offlineIdx);
+  });
+  document.getElementById('kzxOfflineDone').addEventListener('click', function() {
+    var data = loadData();
+    var today = getToday();
+    var doneKey = today + ':' + offlineIdx;
+    data.offlineDone = data.offlineDone || [];
+    if (data.offlineDone.indexOf(doneKey) < 0) {
+      data.offlineDone.push(doneKey);
+      saveData(data);
+      awardStars(1, '完成屏幕之外的小挑战！👏');
+      renderOffline(offlineIdx);
+    }
+  });
+  renderOffline(offlineIdx);
+
+  // ====== 学科展开 ======
+  var subjectData = {
+    chinese: { emoji:'📖', name:'语文', sub:'阅读、写作、古诗文 —— 精选资源', list:[
+      {icon:'🇨🇳', title:'国家智慧教育平台 · 语文', desc:'教育部同步课程，按年级、按教材版本可选。', url:'https://basic.smartedu.cn/', tag:'官方'},
+      {icon:'📜', title:'中华经典诵读', desc:'必背古诗文带音频朗读，跟读起来更上口。', url:'https://www.nlc.cn/', tag:'权威'},
+      {icon:'✏️', title:'人教社电子课本', desc:'人教版语文电子教材免费阅读。', url:'https://bp.pep.com.cn/', tag:'官方'},
+      {icon:'📺', title:'央视《朗读者》', desc:'看名家如何朗读经典，提升语感。', url:'https://tv.cctv.com/', tag:'拓展'}
+    ]},
+    math: { emoji:'🔢', name:'数学', sub:'逻辑思维、计算能力、几何想象', list:[
+      {icon:'🇨🇳', title:'国家智慧教育平台 · 数学', desc:'每个知识点都有微课视频。', url:'https://basic.smartedu.cn/', tag:'官方'},
+      {icon:'🧮', title:'人教数学电子课本', desc:'配套教材，预习时把例题先看一遍。', url:'https://bp.pep.com.cn/', tag:'官方'},
+      {icon:'🎲', title:'可汗学院（中文）', desc:'免费数学课，特别适合补漏洞。', url:'https://zh.khanacademy.org/math', tag:'拓展'},
+      {icon:'📐', title:'GeoGebra 几何画板', desc:'在线交互式数学工具，几何函数都直观。', url:'https://www.geogebra.org/?lang=zh-CN', tag:'工具'}
+    ]},
+    english: { emoji:'🔤', name:'英语', sub:'听、说、读、写 —— 边玩边学', list:[
+      {icon:'🇨🇳', title:'国家智慧教育平台 · 英语', desc:'同步课文音频、单词跟读、对话练习。', url:'https://basic.smartedu.cn/', tag:'官方'},
+      {icon:'🎧', title:'BBC Learning English', desc:'BBC 出品的英语学习站，发音地道。', url:'https://www.bbc.co.uk/learningenglish/', tag:'拓展'},
+      {icon:'📖', title:'人教英语电子课本', desc:'配套教材在线版，扫码听音频。', url:'https://bp.pep.com.cn/', tag:'官方'},
+      {icon:'🎬', title:'VOA慢速英语', desc:'语速放慢的英语新闻和故事，磨耳朵首选。', url:'https://learningenglish.voanews.com/', tag:'拓展'}
+    ]},
+    science: { emoji:'🔬', name:'科学（含物理 · 化学 · 生物）', sub:'世界是怎么运转的？答案都在这里', list:[
+      {icon:'🔬', title:'中国数字科技馆', desc:'虚拟科技馆 + 海量科普视频。', url:'https://www.cdstm.cn/', tag:'官方'},
+      {icon:'🇨🇳', title:'国家智慧教育平台 · 科学', desc:'小学科学、初中物理化学生物的同步课程。', url:'https://basic.smartedu.cn/', tag:'官方'},
+      {icon:'🌌', title:'果壳网', desc:'把复杂的科学讲得有趣的科普文章。', url:'https://www.guokr.com/', tag:'拓展'},
+      {icon:'🦖', title:'中国科普博览', desc:'由中科院主办，自然、地理、宇宙、生物全覆盖。', url:'https://www.kepu.net.cn/', tag:'权威'}
+    ]},
+    history: { emoji:'🏛️', name:'历史', sub:'让历史鲜活起来 —— 人物、事件、文物', list:[
+      {icon:'🏯', title:'故宫博物院 · 数字文物库', desc:'在线逛故宫，看文物高清图。', url:'https://www.dpm.org.cn/', tag:'权威'},
+      {icon:'🏛️', title:'中国国家博物馆', desc:'官网"云看展"，数百件国宝在线参观。', url:'http://www.chnmuseum.cn/', tag:'权威'},
+      {icon:'📺', title:'央视《国家宝藏》', desc:'把文物背后的故事讲给你听。', url:'https://tv.cctv.com/', tag:'拓展'},
+      {icon:'🇨🇳', title:'国家智慧教育平台 · 历史', desc:'初中历史同步课程，按朝代讲解。', url:'https://basic.smartedu.cn/', tag:'官方'}
+    ]},
+    geography: { emoji:'🌍', name:'地理', sub:'看见地球 —— 山川、城市、气候', list:[
+      {icon:'🌏', title:'国家地理 · 中文网', desc:'高质量的地理科普文章和图片。', url:'http://www.ngchina.com.cn/', tag:'拓展'},
+      {icon:'🛰️', title:'天地图 · 国家地理信息平台', desc:'官方地图服务，可看卫星图、地形图。', url:'https://www.tianditu.gov.cn/', tag:'官方'},
+      {icon:'🇨🇳', title:'国家智慧教育平台 · 地理', desc:'初中地理同步课程，配套大量动画。', url:'https://basic.smartedu.cn/', tag:'官方'},
+      {icon:'🌋', title:'中国国家地理', desc:'自然奇观和人文风情，开拓视野。', url:'http://www.dili360.com/', tag:'拓展'}
+    ]},
+    art: { emoji:'🎨', name:'艺术（音乐 · 美术）', sub:'美的东西，多看多听就懂了', list:[
+      {icon:'🎵', title:'国家大剧院 · 古典音乐频道', desc:'海量古典音乐演出在线观看。', url:'https://www.ncpa-classic.com/', tag:'权威'},
+      {icon:'🎨', title:'中央美术学院公开课', desc:'美院教授开设的艺术鉴赏课，免费学。', url:'https://www.cafa.edu.cn/', tag:'拓展'},
+      {icon:'🖼️', title:'国家博物馆 · 艺术展览', desc:'历代书画、雕塑作品在线高清浏览。', url:'http://www.chnmuseum.cn/', tag:'权威'},
+      {icon:'🎭', title:'央视《经典咏流传》', desc:'诗词遇见音乐，传统文化的现代表达。', url:'https://tv.cctv.com/', tag:'拓展'}
+    ]},
+    info: { emoji:'💻', name:'信息科技', sub:'不只是玩电脑 —— 学会用工具，学会编程', list:[
+      {icon:'🐱', title:'Scratch（中文版）', desc:'MIT 出品的图形化编程，拖拖拽拽做小游戏。', url:'https://scratch.mit.edu/', tag:'入门'},
+      {icon:'🎓', title:'Code.org（一小时编程）', desc:'从零开始学编程，关卡式教学。', url:'https://code.org/', tag:'入门'},
+      {icon:'🇨🇳', title:'国家智慧教育平台 · 信息科技', desc:'新版信息科技课配套课程。', url:'https://basic.smartedu.cn/', tag:'官方'},
+      {icon:'🤖', title:'青少年人工智能科普', desc:'AI 入门科普资源。', url:'https://www.cdstm.cn/', tag:'拓展'}
+    ]}
+  };
+
+  var subjects = root.querySelectorAll('.subject');
+  var panel = root.querySelector('#kzxSubjectPanel');
+  var panelEmoji = root.querySelector('#kzxPanelEmoji');
+  var panelTitle = root.querySelector('#kzxPanelTitle');
+  var panelSub = root.querySelector('#kzxPanelSub');
+  var panelList = root.querySelector('#kzxPanelList');
+
+  function tagClass(t) {
+    if (t === '官方' || t === '权威') return 'tag-official';
+    if (t === '工具') return 'tag-deep';
+    return 'tag-fun';
+  }
+
+  subjects.forEach(function(s) {
+    s.addEventListener('click', function() {
+      var key = s.dataset.key;
+      var data = subjectData[key];
+      if (!data) return;
+      subjects.forEach(function(x){ x.classList.remove('active'); });
+      s.classList.add('active');
+      panelEmoji.textContent = data.emoji;
+      panelTitle.textContent = data.name;
+      panelSub.textContent = data.sub;
+      panelList.innerHTML = data.list.map(function(item) {
+        return '<a class="resource-item" href="' + item.url + '" target="_blank" rel="noopener">' +
+          '<div class="resource-icon">' + item.icon + '</div>' +
+          '<div class="resource-info">' +
+            '<b>' + item.title + '</b>' +
+            '<span>' + item.desc + '</span>' +
+            '<span class="resource-tag ' + tagClass(item.tag) + '">' + item.tag + '</span>' +
+          '</div>' +
+        '</a>';
+      }).join('');
+      panel.classList.add('open');
+      setTimeout(function(){ panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 80);
+    });
+  });
+
+  root.querySelector('#kzxPanelClose').addEventListener('click', function() {
+    panel.classList.remove('open');
+    subjects.forEach(function(x){ x.classList.remove('active'); });
+  });
+
+  // ====== 场景卡片 + AI快捷入口 平滑跳转 ======
+  root.querySelectorAll('.scene-card, .ai-shortcut-btn').forEach(function(c) {
+    c.addEventListener('click', function(e) {
+      var id = c.dataset.jump;
+      if (!id) return;
+      e.preventDefault();
+      var el = root.querySelector('#' + id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // 初始化
+  refreshStats();
+  updateTimer();
+})();
+</script>
+</div>
+
+</body>
+</html>
